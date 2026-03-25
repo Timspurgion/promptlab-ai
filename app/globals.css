@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lab-bg: #0a0a0f;
+  --lab-surface: #111118;
+  --lab-border: #1e1e2e;
+  --lab-accent: #6ee7b7;
+  --lab-purple: #a78bfa;
+  --lab-amber: #fbbf24;
+  --lab-red: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--lab-bg);
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--lab-bg); }
+::-webkit-scrollbar-thumb { background: var(--lab-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2d2d42; }
+
+/* Shimmer loading effect */
+.shimmer {
+  background: linear-gradient(90deg, #1e1e2e 25%, #2a2a3e 50%, #1e1e2e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Glow effects */
+.glow-accent { box-shadow: 0 0 20px rgba(110, 231, 183, 0.15); }
+.glow-purple { box-shadow: 0 0 20px rgba(167, 139, 250, 0.15); }
+.glow-amber { box-shadow: 0 0 20px rgba(251, 191, 36, 0.2); }
+
+/* Best result highlight */
+.best-result-border {
+  position: relative;
+}
+.best-result-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6ee7b7, #a78bfa, #6ee7b7);
+  z-index: -1;
+  opacity: 0.7;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+textarea {
+  resize: none;
+}
+
+textarea:focus, input:focus {
+  outline: none;
+}
+
+/* Score ring animation */
+@keyframes ring-fill {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: var(--target-offset); }
+}
+
+.score-ring circle:last-child {
+  animation: ring-fill 1s ease-out forwards;
+}
